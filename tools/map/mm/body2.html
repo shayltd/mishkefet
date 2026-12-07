@@ -2,15 +2,16 @@
   <header>
     <h1>מפת האימות</h1>
     <nav class="tabs" role="tablist" aria-label="תצוגות">
-      <a href="#review" role="tab" data-v="review">סקירה</a>
-      <a href="#list" role="tab" data-v="list">רשימה</a>
-      <a href="#progress" role="tab" data-v="progress">התקדמות</a>
-      <a href="#cases" role="tab" data-v="cases">מקרים</a>
-      <a href="#map" role="tab" data-v="map">מפה</a>
+      <a href="#today" role="tab" data-v="today">היום</a>
+      <a href="#review" role="tab" data-v="review" class="full">סקירה</a>
+      <a href="#list" role="tab" data-v="list" class="full">רשימה</a>
+      <a href="#progress" role="tab" data-v="progress" class="full">התקדמות</a>
+      <a href="#cases" role="tab" data-v="cases" class="full">מקרים</a>
+      <a href="#map" role="tab" data-v="map" class="full">מפה</a>
     </nav>
     <div class="tools">
       <span id="sync" class="sync"></span>
-      <button id="export" type="button">העתק סיכום</button>
+      <button id="export" type="button" class="full">העתק סיכום</button><button id="fullBtn" type="button">מצב מלא</button>
     </div>
   </header>
 
@@ -26,6 +27,7 @@
   </div>
 
   <main id="views">
+    <section id="v-today" class="view"><div class="td" id="td"></div></section>
     <section id="v-review" class="view">
       <div class="rv" id="rv"></div>
     </section>
@@ -150,14 +152,14 @@ function filtered(){return items.filter(n=>{const s=eff(n);
   return true;});}
 
 // ---------- views / routing
-let view='review';
-const VIEWS=['review','list','progress','cases','map'];
-function go(){const h=location.hash.replace('#','');view=VIEWS.includes(h)?h:'review';
+let view='today';
+const VIEWS=['today','review','list','progress','cases','map'];
+function go(){const h=location.hash.replace('#','');view=VIEWS.includes(h)?h:'today';if(view!=='today'&&!fullMode)setFull(true);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-selected',a.dataset.v===view?'true':'false'));
   VIEWS.forEach(v=>$('v-'+v).hidden=v!==view);$('filters').hidden=!(view==='review'||view==='list');
   renderCurrent();if(view==='map'&&!mapReady){mapReady=true;render(null);setTimeout(fit,320);} }
 addEventListener('hashchange',go);
-function renderCurrent(){if(view==='review')renderReview();else if(view==='list')renderList();else if(view==='progress')renderProgress();else if(view==='cases')renderCases();
+function renderCurrent(){if(view==='today')renderToday();else if(view==='review')renderReview();else if(view==='list')renderList();else if(view==='progress')renderProgress();else if(view==='cases')renderCases();
   $('fCount').textContent=filtered().length+' פריטים';}
 
 // ---------- shared item widgets
@@ -411,6 +413,82 @@ function fit(){const V=vis(DATA);const r=stage.getBoundingClientRect();if(!V.len
   const s=Math.max(narrow?.6:.35,Math.min(1.1,availW/(x1-x0),availH/(y1-y0)));mv.s=s;mv.tx=(narrow||drawer.hidden?r.width:r.width-350)-pad-x1*s;mv.ty=pad+40+(availH-(y1-y0)*s)/2-y0*s;applyView();}
 function centerOn(n){const r=stage.getBoundingClientRect();const narrow=r.width<700;mv.tx=(narrow?r.width/2:(r.width-350)/2)-(n.x+n.w/2)*mv.s;mv.ty=(narrow?r.height*.27:r.height/2)-(n.y+n.h/2)*mv.s;applyView();}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='map')fit();},150);});
+
+// ---------- "today": ten items a day, most important first, three answers ----------
+let fullMode=false;try{fullMode=localStorage.getItem('mishkefet-map-full')==='1';}catch(e){}
+function setFull(on){fullMode=on;document.body.classList.toggle('fullmode',on);$('fullBtn').textContent=on?'מצב פשוט':'מצב מלא';try{localStorage.setItem('mishkefet-map-full',on?'1':'0');}catch(e){}}
+setFull(fullMode);
+$('fullBtn').onclick=()=>{setFull(!fullMode);if(!fullMode)location.hash='#today';};
+const DAY=10;
+const TOPS=DATA.c.filter(t=>t.k==='topic');
+// tier: 1 decision logic, 2 targets, 3 pages, 4 vet choices, 5 questionnaire wording
+function tier(n){const o=ownerOf(n);if(o==='hk')return n.k==='rule'||n.k==='pat'?1:n.k==='tg'?2:3;if(o==='vet')return 4;return 5;}
+const MAIN=n=>tier(n)<=4;
+function poolOf(t,stage){return items.filter(n=>topicOf(n)===t&&(stage===2?!MAIN(n):MAIN(n))).sort((a,b)=>tier(a)-tier(b)||items.indexOf(a)-items.indexOf(b));}
+const isOpen=n=>{const s=eff(n);return !s||s==='stale'||s==='work';};
+const dayKey=()=>new Date().toLocaleDateString('sv');
+let T=null;
+function loadT(){try{T=JSON.parse(localStorage.getItem('mishkefet-today')||'null');}catch(e){T=null;}if(!T||T.date!==dayKey())T={date:dayKey(),topic:T&&T.topic||'',stage:T&&T.stage||1,ids:[],skip:[],res:{}};}
+const saveT=()=>{try{localStorage.setItem('mishkefet-today',JSON.stringify(T));}catch(e){}};
+loadT();
+function topicDone(t,stage){return !poolOf(t,stage).some(isOpen);}
+function pickTopic(){let t=TOPS.find(x=>x.id===T.topic);if(t&&!(topicDone(t,1)&&topicDone(t,2)))return t;t=TOPS.find(x=>!topicDone(x,1))||TOPS.find(x=>!topicDone(x,2))||TOPS[0];T.topic=t.id;T.stage=topicDone(t,1)?2:1;return t;}
+function fillDay(){const t=pickTopic();if(T.ids.length)return;
+  const L=poolOf(t,T.stage).filter(n=>isOpen(n)&&!T.skip.includes(n.id));T.ids=L.slice(0,DAY).map(n=>n.id);saveT();}
+const byId=id=>all.find(n=>n.id===id);
+function nextOf(){return T.ids.map(byId).find(n=>n&&!T.res[n.id]);}
+let tdFix=null;
+function answer(n,k,note){T.res[n.id]=k;saveT();tdFix=null;
+  if(k==='skip'){T.skip.push(n.id);renderToday();return;}
+  const patch={s:k};if(note!=null&&note.trim())patch.note=note.trim();put(n,patch);}
+function topicBar(t){const L=poolOf(t,1),L2=poolOf(t,2);const d=L.filter(n=>!isOpen(n)).length;
+  const w=el('div','tdbar');const b=el('div','sbar');const i=el('i','s-ok');i.style.width=(L.length?d/L.length*100:0)+'%';b.appendChild(i);
+  w.appendChild(el('span',null,`${t.t}: ${d} מתוך ${L.length}`));w.appendChild(b);
+  if(T.stage===2){const d2=L2.filter(n=>!isOpen(n)).length;w.appendChild(el('span','muted small',`שאלות השאלון: ${d2} מתוך ${L2.length}`));}
+  return w;}
+function renderToday(){const box=$('td');if(!box)return;box.innerHTML='';fillDay();
+  const t=TOPS.find(x=>x.id===T.topic);
+  // topic chooser
+  const tp=el('div','tdtops');TOPS.forEach(x=>{const L=poolOf(x,1);const d=L.filter(n=>!isOpen(n)).length;const b=el('button','tdtp',x.t);b.type='button';b.setAttribute('aria-pressed',x===t?'true':'false');
+    b.appendChild(el('small',null,d+'/'+L.length));b.onclick=()=>{if(x===t)return;T.topic=x.id;T.stage=topicDone(x,1)?2:1;T.ids=[];T.skip=[];T.res={};saveT();renderToday();};tp.appendChild(b);});
+  box.appendChild(tp);
+  const n=nextOf();const done=T.ids.filter(id=>T.res[id]).length;
+  if(!n){// day finished, or the topic has nothing left
+    const e=el('div','tddone');
+    const ok=T.ids.filter(id=>T.res[id]==='ok').length,fx=T.ids.filter(id=>T.res[id]==='fix').length;
+    if(T.ids.length){e.appendChild(el('h2',null,'סיימת להיום'));e.appendChild(el('p',null,`${ok} נכון · ${fx} לתקן`+(fx?'. את מה שסימנת "לתקן" אני מתקן במשקפת.':'')));}
+    else if(T.stage===1&&topicDone(t,1)&&!topicDone(t,2)){e.appendChild(el('h2',null,'החלק החשוב ב'+t.t+' הושלם'));e.appendChild(el('p',null,'נשארו שאלות השאלון עצמן: האם הניסוח ברור והאפשרויות מלאות. אפשר להמשיך בהן, או לעבור לנושא אחר למעלה.'));}
+    else {e.appendChild(el('h2',null,t.t+': הכול נבדק'));e.appendChild(el('p',null,'אפשר לבחור נושא אחר למעלה.'));}
+    e.appendChild(topicBar(t));
+    const more=el('button','tdbtn ok',T.stage===1&&topicDone(t,1)&&!topicDone(t,2)?'להמשיך בשאלות השאלון':'עוד '+DAY);more.type='button';
+    more.onclick=()=>{if(T.stage===1&&topicDone(t,1))T.stage=2;T.ids=[];T.res={};saveT();renderToday();};
+    if(!(topicDone(t,1)&&topicDone(t,2)))e.appendChild(more);
+    box.appendChild(e);return;}
+  // one item
+  const head=el('div','tdhead');head.appendChild(el('span','pos',`${done+1} מתוך ${T.ids.length}`));
+  const pb=el('span','pbar');const fi=el('i');fi.style.width=(done/T.ids.length*100)+'%';pb.appendChild(fi);head.appendChild(pb);box.appendChild(head);
+  const card=el('div','tdcard');
+  const path=pathTxt(n).split(' › ').slice(1).join(' › ');card.appendChild(el('div','path',path));
+  card.appendChild(el('h2',null,n.t));
+  const ask={rule:'הכלל נכון?',pat:'הדפוס נכון? הסימנים והפעולות במקום?',tg:'היעד נכון?',page:'הדף נכון, ברור ומעשי?',q:'השאלה ברורה והאפשרויות מלאות?'}[n.k]||'נכון?';
+  card.appendChild(el('p','tdask',ask));
+  if(n.d&&n.k!=='page')card.appendChild(el('p','d',n.d.replace(/\nשדה למילוי.*$/,'')));
+  if(n.k==='pat')(n.c||[]).forEach(g=>{card.appendChild(el('h3',null,g.t));const ul=el('ul');(g.c||[]).forEach(x=>ul.appendChild(el('li',null,x.t)));card.appendChild(ul);});
+  else if(n.c&&n.c.length){const ul=el('ul',n.k==='q'?'opts':'');n.c.forEach(x=>ul.appendChild(el('li',null,x.t)));card.appendChild(ul);}
+  const src=imgOf(n);
+  if(src&&(n.k==='page'||n.k==='q')){const f=el('figure','tdshot');const im=el('img');im.src=src.img[0];im.alt='צילום מתוך משקפת';im.loading='lazy';f.appendChild(im);f.appendChild(el('figcaption',null,'לחיצה להגדלה'));f.onclick=()=>openLb(src);card.appendChild(f);}
+  else if(src){const lk=el('button','link','לראות איך זה נראה במשקפת');lk.type='button';lk.onclick=()=>openLb(src);card.appendChild(lk);}
+  box.appendChild(card);
+  // the three answers
+  const acts=el('div','tdacts');
+  if(tdFix===n.id){const ta=el('textarea');ta.id='tdnote';ta.rows=3;ta.placeholder='מה לא נכון? (לא חובה)';ta.value=rev(n).note||'';acts.appendChild(ta);
+    const s=el('button','tdbtn fix','שמור והמשך');s.type='button';s.onclick=()=>answer(n,'fix',ta.value);
+    const c=el('button','tdbtn ghost','ביטול');c.type='button';c.onclick=()=>{tdFix=null;renderToday();};acts.append(s,c);box.appendChild(acts);setTimeout(()=>ta.focus(),0);return;}
+  const a=el('button','tdbtn ok','נכון');a.type='button';a.onclick=()=>answer(n,'ok');
+  const f=el('button','tdbtn fix','לתקן');f.type='button';f.onclick=()=>{tdFix=n.id;renderToday();};
+  const s=el('button','tdbtn ghost','דלג');s.type='button';s.onclick=()=>answer(n,'skip');
+  acts.append(a,f,s);box.appendChild(acts);
+}
 
 go();boot();
 })();

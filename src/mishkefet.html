@@ -275,6 +275,19 @@ body::before{content:"";position:fixed;inset:0;background:var(--logo) center 58%
 .trend span{background:var(--rowt);padding:2px 8px;font-size:.85rem;font-weight:600;color:var(--forest)}
 .tacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .hist{grid-column:1/-1;background:var(--rowt);padding:6px 12px}
+.tacts .btn.on{background:var(--rowt)}
+.mtrend{grid-column:1/-1;background:var(--rowt);padding:8px 12px;cursor:default}
+.mscroll{overflow-x:auto}
+.mtrend table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:0}
+.mtrend th{text-align:start;font-family:var(--lab);font-weight:500;font-size:.78rem;color:var(--forest);padding:4px 8px;border-bottom:1.5px solid var(--forest);white-space:nowrap;vertical-align:bottom}
+.mtrend th small{display:block;font-weight:400;color:var(--muted);font-size:.7rem;white-space:normal;max-width:9em}
+.mtrend td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mtrend td.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:right;unicode-bidi:isolate}
+.mtrend td.chg{font-weight:700}.mtrend td.chg.good{color:#1f7a35}.mtrend td.chg.bad{color:var(--red)}
+.mnote{margin:6px 0 0;font-size:.8rem;color:var(--muted)}
+.kmeta .kq2{margin-top:14px}
+.kdefs{margin-top:14px;font-size:.88rem;color:var(--muted)}.kdefs summary{cursor:pointer;font-family:var(--lab);color:var(--forest)}
+.kdefs dl{margin:8px 0 0}.kdefs dt{font-weight:700;color:var(--ink);margin-top:6px}.kdefs dd{margin:0}
 .hv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}.hv:last-child{border-bottom:0}
 .prevnote{margin-top:10px;padding:6px 10px;background:#fff6dd;border-inline-start:3px solid #b98114;font-size:.86rem;color:#5c4300}
 .pc2{display:inline-block;margin-inline-start:6px;padding:1px 8px;background:#fff6dd;color:#5c4300;letter-spacing:.3px}
@@ -1061,7 +1074,7 @@ body :not(.sheet):not(.sheet *){letter-spacing:0!important}
       <button class="btn primary" type="button" id="archNew">משק חדש</button>
     </div>
     <div id="archList" class="archlist"></div>
-    <div class="archfoot"><button class="reset" type="button" id="archExport">גיבוי כל המשקים לקובץ</button><span>שחזור מגיבוי: "טעינת קובץ משק" בתפריט, ובוחרים את קובץ הגיבוי.</span><button class="reset" type="button" id="archBack">לכרטיס המשק הפתוח</button></div>
+    <div class="archfoot"><button class="reset" type="button" id="archExport">גיבוי כל המשקים לקובץ</button><button class="reset" type="button" id="archCsv">כל המדדים לטבלה (אקסל)</button><span>שחזור מגיבוי: "טעינת קובץ משק" בתפריט, ובוחרים את קובץ הגיבוי.</span><button class="reset" type="button" id="archBack">לכרטיס המשק הפתוח</button></div>
   </section>
 
   <section class="screen" id="scr-home">
@@ -1140,10 +1153,10 @@ body :not(.sheet):not(.sheet *){letter-spacing:0!important}
 
     <!-- ===== HOOF ===== -->
 
-    <section class="panel" data-topic="hoof" data-title="נתוני פתיחה">
-      <h2>נתוני פתיחה</h2>
-      <p class="lead">מה המצב היום. אם אין מספרים, עונים על השאלות הכלליות, והניתוח יתבסס עליהן.</p>
-      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="h_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="h_hasData" value="no"><span>אין כרגע</span></label></div></div>
+    <section class="panel" data-topic="hoof" data-title="מדדים">
+      <h2>מדדים</h2>
+      <p class="lead">המספרים של המשק לתקופה האחרונה. כל ביקור נשמר, וכך רואים את המשק מול עצמו לאורך זמן. שדה ריק = לא ידוע. אם אין מספרים, עונים על השאלות הכלליות.</p>
+      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="h_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="h_hasData" value="no"><span>אין כרגע</span></label></div></div><div class="q kmeta" data-if="h_hasData=yes"><span class="qt">על איזו תקופה המספרים<span class="hint">כדי שאפשר יהיה להשוות בין ביקורים</span></span><div class="seg"><label><input type="radio" name="h_kper" value="1m"><span>החודש האחרון</span></label><label><input type="radio" name="h_kper" value="3m"><span>3 חודשים</span></label><label><input type="radio" name="h_kper" value="12m"><span>12 חודשים</span></label><label><input type="radio" name="h_kper" value="other"><span>אחר</span></label></div><span class="qt kq2">מאיפה המספרים</span><div class="seg"><label><input type="radio" name="h_ksrc" value="system"><span>מערכת ניהול העדר</span></label><label><input type="radio" name="h_ksrc" value="paper"><span>רישום ידני</span></label><label><input type="radio" name="h_ksrc" value="estimate"><span>הערכה</span></label></div></div>
       <div class="q" data-if="h_hasData=yes"><span class="qt">צליעה</span><div class="row">
         <div class="sub"><label for="h_lamePct">שכיחות צליעה בציון האחרון (%)</label><input type="number" id="h_lamePct" name="h_lamePct" min="0" max="100" step="0.5" inputmode="decimal" placeholder="לא ידוע"></div>
         <div class="sub"><label for="h_recur">צליעה חוזרת באותה רגל תוך 90 יום (%)</label><input type="number" id="h_recur" name="h_recur" min="0" max="100" step="0.5" inputmode="decimal" placeholder="לא ידוע"></div>
@@ -1236,10 +1249,10 @@ body :not(.sheet):not(.sheet *){letter-spacing:0!important}
 
     <!-- ===== CALF ===== -->
 
-    <section class="panel" data-topic="calf" data-title="נתוני פתיחה">
-      <h2>נתוני פתיחה</h2>
-      <p class="lead">מה המצב היום. אם אין מספרים, עונים על השאלה הכללית, והניתוח יתבסס עליה.</p>
-      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="cb_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="cb_hasData" value="no"><span>אין כרגע</span></label></div></div>
+    <section class="panel" data-topic="calf" data-title="מדדים">
+      <h2>מדדים</h2>
+      <p class="lead">המספרים של המשק לתקופה האחרונה. כל ביקור נשמר, וכך רואים את המשק מול עצמו לאורך זמן. שדה ריק = לא ידוע. אם אין מספרים, עונים על השאלות הכלליות.</p>
+      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="cb_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="cb_hasData" value="no"><span>אין כרגע</span></label></div></div><div class="q kmeta" data-if="cb_hasData=yes"><span class="qt">על איזו תקופה המספרים<span class="hint">כדי שאפשר יהיה להשוות בין ביקורים</span></span><div class="seg"><label><input type="radio" name="cb_kper" value="1m"><span>החודש האחרון</span></label><label><input type="radio" name="cb_kper" value="3m"><span>3 חודשים</span></label><label><input type="radio" name="cb_kper" value="12m"><span>12 חודשים</span></label><label><input type="radio" name="cb_kper" value="other"><span>אחר</span></label></div><span class="qt kq2">מאיפה המספרים</span><div class="seg"><label><input type="radio" name="cb_ksrc" value="system"><span>מערכת ניהול העדר</span></label><label><input type="radio" name="cb_ksrc" value="paper"><span>רישום ידני</span></label><label><input type="radio" name="cb_ksrc" value="estimate"><span>הערכה</span></label></div></div>
       <div class="q" data-if="cb_hasData=yes"><span class="qt">מה שידוע<span class="hint">שדה ריק = לא ידוע</span></span><div class="row"><div class="sub"><label for="cb_mort">תמותה עד גמילה (%)</label><input type="number" id="cb_mort" name="cb_mort" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="cb_diar">שלשולים (% מהעגלים)</label><input type="number" id="cb_diar" name="cb_diar" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="cb_resp">נשימתי (% מהעגלים)</label><input type="number" id="cb_resp" name="cb_resp" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="cb_fpt">העברה פסיבית חלשה (% מהנבדקים)</label><input type="number" id="cb_fpt" name="cb_fpt" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="cb_adg">תוספת משקל יומית (ק"ג)</label><input type="number" id="cb_adg" name="cb_adg" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div></div></div>
       <div class="q"><span class="qt">מה הבעיה הבולטת היום?</span><div class="seg"><label><input type="radio" name="cb_main" value="diar"><span>שלשולים</span></label><label><input type="radio" name="cb_main" value="resp"><span>נשימתי</span></label><label><input type="radio" name="cb_main" value="death"><span>תמותה של עגלים צעירים</span></label><label><input type="radio" name="cb_main" value="growth"><span>גדילה איטית</span></label><label><input type="radio" name="cb_main" value="unknown"><span>לא ידוע</span></label></div></div>
     </section>
@@ -1342,10 +1355,10 @@ body :not(.sheet):not(.sheet *){letter-spacing:0!important}
     </section>
 
     <!-- ===== UDDER ===== -->
-    <section class="panel" data-topic="udder" data-title="נתוני פתיחה">
-      <h2>נתוני פתיחה</h2>
-      <p class="lead">מה המצב היום. אם אין מספרים, עונים על השאלה הכללית, והניתוח יתבסס עליה.</p>
-      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="ub_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="ub_hasData" value="no"><span>אין כרגע</span></label></div></div>
+    <section class="panel" data-topic="udder" data-title="מדדים">
+      <h2>מדדים</h2>
+      <p class="lead">המספרים של המשק לתקופה האחרונה. כל ביקור נשמר, וכך רואים את המשק מול עצמו לאורך זמן. שדה ריק = לא ידוע. אם אין מספרים, עונים על השאלות הכלליות.</p>
+      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="ub_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="ub_hasData" value="no"><span>אין כרגע</span></label></div></div><div class="q kmeta" data-if="ub_hasData=yes"><span class="qt">על איזו תקופה המספרים<span class="hint">כדי שאפשר יהיה להשוות בין ביקורים</span></span><div class="seg"><label><input type="radio" name="ub_kper" value="1m"><span>החודש האחרון</span></label><label><input type="radio" name="ub_kper" value="3m"><span>3 חודשים</span></label><label><input type="radio" name="ub_kper" value="12m"><span>12 חודשים</span></label><label><input type="radio" name="ub_kper" value="other"><span>אחר</span></label></div><span class="qt kq2">מאיפה המספרים</span><div class="seg"><label><input type="radio" name="ub_ksrc" value="system"><span>מערכת ניהול העדר</span></label><label><input type="radio" name="ub_ksrc" value="paper"><span>רישום ידני</span></label><label><input type="radio" name="ub_ksrc" value="estimate"><span>הערכה</span></label></div></div>
       <div class="q" data-if="ub_hasData=yes"><span class="qt">מה שידוע<span class="hint">שדה ריק = לא ידוע</span></span><div class="row"><div class="sub"><label for="ub_high">פרות מעל 200,000 (%)</label><input type="number" id="ub_high" name="ub_high" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="ub_new">הדבקות חדשות בחודש (%)</label><input type="number" id="ub_new" name="ub_new" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="ub_chronic">כרוניות (%)</label><input type="number" id="ub_chronic" name="ub_chronic" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="ub_fresh">אחרי המלטה מעל הסף (%)</label><input type="number" id="ub_fresh" name="ub_fresh" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="ub_clin">דלקות קליניות ל-100 פרות בחודש</label><input type="number" id="ub_clin" name="ub_clin" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div></div></div>
       <div class="q"><span class="qt">מה נראה שמוביל?</span><div class="seg"><label><input type="radio" name="ub_main" value="contag"><span>מחוללים מדבקים (סטאף, סטרפ אגלקטיה)</span></label><label><input type="radio" name="ub_main" value="env"><span>מחוללים סביבתיים (קולי, סטרפ אוברוס)</span></label><label><input type="radio" name="ub_main" value="dry"><span>בעיה סביב היובש וההמלטה</span></label><label><input type="radio" name="ub_main" value="unknown"><span>לא ידוע</span></label></div></div>
     </section>
@@ -1426,10 +1439,10 @@ body :not(.sheet):not(.sheet *){letter-spacing:0!important}
     </section>
 
     <!-- ===== POSTPARTUM ===== -->
-    <section class="panel" data-topic="post" data-title="נתוני פתיחה">
-      <h2>נתוני פתיחה</h2>
-      <p class="lead">מה המצב היום. אם אין מספרים, עונים על השאלה הכללית, והניתוח יתבסס עליה.</p>
-      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="pb_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="pb_hasData" value="no"><span>אין כרגע</span></label></div></div>
+    <section class="panel" data-topic="post" data-title="מדדים">
+      <h2>מדדים</h2>
+      <p class="lead">המספרים של המשק לתקופה האחרונה. כל ביקור נשמר, וכך רואים את המשק מול עצמו לאורך זמן. שדה ריק = לא ידוע. אם אין מספרים, עונים על השאלות הכלליות.</p>
+      <div class="q"><span class="qt">יש נתונים מספריים?</span><div class="seg"><label><input type="radio" name="pb_hasData" value="yes"><span>יש, לפחות חלק</span></label><label><input type="radio" name="pb_hasData" value="no"><span>אין כרגע</span></label></div></div><div class="q kmeta" data-if="pb_hasData=yes"><span class="qt">על איזו תקופה המספרים<span class="hint">כדי שאפשר יהיה להשוות בין ביקורים</span></span><div class="seg"><label><input type="radio" name="pb_kper" value="1m"><span>החודש האחרון</span></label><label><input type="radio" name="pb_kper" value="3m"><span>3 חודשים</span></label><label><input type="radio" name="pb_kper" value="12m"><span>12 חודשים</span></label><label><input type="radio" name="pb_kper" value="other"><span>אחר</span></label></div><span class="qt kq2">מאיפה המספרים</span><div class="seg"><label><input type="radio" name="pb_ksrc" value="system"><span>מערכת ניהול העדר</span></label><label><input type="radio" name="pb_ksrc" value="paper"><span>רישום ידני</span></label><label><input type="radio" name="pb_ksrc" value="estimate"><span>הערכה</span></label></div></div>
       <div class="q" data-if="pb_hasData=yes"><span class="qt">מה שידוע<span class="hint">שדה ריק = לא ידוע</span></span><div class="row"><div class="sub"><label for="pb_mf">קדחת חלב קלינית (%)</label><input type="number" id="pb_mf" name="pb_mf" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="pb_rp">אצירת שליה (%)</label><input type="number" id="pb_rp" name="pb_rp" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="pb_met">מטריטיס (%)</label><input type="number" id="pb_met" name="pb_met" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="pb_ket">קטוזיס קלינית (%)</label><input type="number" id="pb_ket" name="pb_ket" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="pb_da">היסט קיבה (%)</label><input type="number" id="pb_da" name="pb_da" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div><div class="sub"><label for="pb_out">הוצאה ותמותה עד יום 60 (%)</label><input type="number" id="pb_out" name="pb_out" min="0" step="0.1" inputmode="decimal" placeholder="לא ידוע"></div></div></div>
       <div class="q"><span class="qt">מה בולט היום?</span><div class="seg"><label><input type="radio" name="pb_main" value="uterus"><span>אצירת שליה ומטריטיס</span></label><label><input type="radio" name="pb_main" value="energy"><span>קטוזיס והיסט קיבה</span></label><label><input type="radio" name="pb_main" value="calcium"><span>קדחת חלב</span></label><label><input type="radio" name="pb_main" value="out"><span>הוצאה מוקדמת</span></label><label><input type="radio" name="pb_main" value="unknown"><span>לא ידוע</span></label></div></div>
     </section>
@@ -1595,10 +1608,10 @@ const KEY='mishkefet-v1';
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const FARM_D={cv_avg:'',cv_peak:'',cv_months:[],thai:false,farm:'',cows:'',software:'נע״ה',ci:420,repl:34,housing:['kolelet'],fmName:'',hmName:'',calfName:'',vetName:'',fmG:'',hmG:'',calfG:'',vetG:'',farmLat:'',hmLat:'',calfLat:'',fmLat:'',vetLat:''};
-const HOOF_D={h_lameProto:'std',h_ddProto:'spray',h_hasData:'no',h_main:'unknown',h_lamePct:'',h_recur:'',h_cullFeet:'',h_su:'',h_wld:'',h_dd:'',h_toe:'',h_fr:'',h_hhe:'',h_timing:'unknown',h_heifDD:'unknown',h_season:'unknown',h_method:'dutch',h_floor:'ok',h_legs:'clean',h_report:['direct','system'],h_mark:'spray',h_cap:40,h_records:'system',standTime:'unknown',cattleeye:false,scoreFreq:'monthly',healthDay:'3',ceThreshold:50,response:'48',h_between:'vet',h_betweenName:'',model:'timely',trimDays:['1'],visit:'weekly',camp1:'3',camp2:'10',nsaid:'',tape:'צהוב',sprayMode:'all',bath:true,bathL:3,bathW:0.6,bathD:10,agent:'otc'};
-const CALF_D={c_colProto:'std',c_weanProto:'liters',cb_hasData:'no',cb_main:'unknown',cb_mort:'',cb_diar:'',cb_resp:'',cb_fpt:'',cb_adg:'',c_issues:[],c_night:'yes',c_nightWho:'',c_repG:'',c_repT:'',c_water:true,c_electro:true,c_vacPlan:true,c_records:'system',c_weekDay:'0',c_past:['none'],c_pastWhat:['col'],c_bank:true,c_brix:true,c_replacer:true,c_colFeeder:'maternity',c_pt:'sample',c_calving:['maternity'],c_separate:'1h',c_navel:'אלכוספט',c_navelMethod:'dip',c_housing:['hutch'],c_bedding:['קש'],c_cooling:'shade',c_sickPen:true,c_method:['buckets'],c_plan:'regular',c_solid:['starter'],c_milk:['replacer'],c_liters:4,c_weanAge:60,c_meals:'2',c_adds:[],c_othName:'',c_monIn:'starter',c_monAge:'',c_orfIn:'starter',c_orfAge:'',c_doxyIn:'milk',c_doxyAge:'',c_othIn:'starter',c_othAge:'',c_allow:'limited',c_maxMeal:2.5,c_gap:2,c_vetFreq:'weekly',c_vetDay:'2',c_dehorn:['paste'],c_freeze:false,c_growth:['scale']};
-const UDDER_D={u_txProto:'all',ub_hasData:'no',ub_main:'unknown',ub_high:'',ub_new:'',ub_chronic:'',ub_fresh:'',ub_clin:'',u_training:'year',u_bulk:'',u_parlor:['rotary'],u_milkings:'3',u_order:'strip-dip',u_forestrip:true,u_prep:['dipper'],u_dry:'paper',u_gloves:true,u_post:['dipper'],u_treated:'last',u_units:40,u_liner:'rubber',u_acr:true,u_mala:'0-6',u_dilute:'ready',u_alerts:true,u_cmt:true,u_scc:true,u_sample:'always',u_farmCulture:false,u_mark:'band',u_markColor:'אדום',u_sccCulture:'sometimes',u_chronic:['quarter','cull'],u_contag:'unknown',u_dryMethod:'blanket',u_sealant:false,u_gradual:'week',u_dryDay:'0',u_weekDay:'0'};
-const POST_D={p_monProto:'all',pb_hasData:'no',pb_main:'unknown',pb_mf:'',pb_rp:'',pb_met:'',pb_ket:'',pb_da:'',pb_out:'',p_groups:'one',p_prepDays:21,p_space:'unknown',p_bunk:'unknown',p_dryCool:true,p_ration:'uniform',p_bcs:false,p_pen:'single',p_move:'active',p_night:'yes',p_assist:'both',p_visit:'weekly',p_vetDays:['1'],p_window:'14',p_sensors:true,p_risk:true,p_ca:'risk',p_nsaid:false,p_records:'system',v_bhb:'risk',v_bhbCut:'1.2',v_rp:'24',v_ca:false,v_orders:'',v_riskList:['hard','twins','rp','mf','parity','fat','alert'],v_metCheck:false};
+const HOOF_D={h_kper:'',h_ksrc:'',h_lameProto:'std',h_ddProto:'spray',h_hasData:'no',h_main:'unknown',h_lamePct:'',h_recur:'',h_cullFeet:'',h_su:'',h_wld:'',h_dd:'',h_toe:'',h_fr:'',h_hhe:'',h_timing:'unknown',h_heifDD:'unknown',h_season:'unknown',h_method:'dutch',h_floor:'ok',h_legs:'clean',h_report:['direct','system'],h_mark:'spray',h_cap:40,h_records:'system',standTime:'unknown',cattleeye:false,scoreFreq:'monthly',healthDay:'3',ceThreshold:50,response:'48',h_between:'vet',h_betweenName:'',model:'timely',trimDays:['1'],visit:'weekly',camp1:'3',camp2:'10',nsaid:'',tape:'צהוב',sprayMode:'all',bath:true,bathL:3,bathW:0.6,bathD:10,agent:'otc'};
+const CALF_D={cb_kper:'',cb_ksrc:'',c_colProto:'std',c_weanProto:'liters',cb_hasData:'no',cb_main:'unknown',cb_mort:'',cb_diar:'',cb_resp:'',cb_fpt:'',cb_adg:'',c_issues:[],c_night:'yes',c_nightWho:'',c_repG:'',c_repT:'',c_water:true,c_electro:true,c_vacPlan:true,c_records:'system',c_weekDay:'0',c_past:['none'],c_pastWhat:['col'],c_bank:true,c_brix:true,c_replacer:true,c_colFeeder:'maternity',c_pt:'sample',c_calving:['maternity'],c_separate:'1h',c_navel:'אלכוספט',c_navelMethod:'dip',c_housing:['hutch'],c_bedding:['קש'],c_cooling:'shade',c_sickPen:true,c_method:['buckets'],c_plan:'regular',c_solid:['starter'],c_milk:['replacer'],c_liters:4,c_weanAge:60,c_meals:'2',c_adds:[],c_othName:'',c_monIn:'starter',c_monAge:'',c_orfIn:'starter',c_orfAge:'',c_doxyIn:'milk',c_doxyAge:'',c_othIn:'starter',c_othAge:'',c_allow:'limited',c_maxMeal:2.5,c_gap:2,c_vetFreq:'weekly',c_vetDay:'2',c_dehorn:['paste'],c_freeze:false,c_growth:['scale']};
+const UDDER_D={ub_kper:'',ub_ksrc:'',u_txProto:'all',ub_hasData:'no',ub_main:'unknown',ub_high:'',ub_new:'',ub_chronic:'',ub_fresh:'',ub_clin:'',u_training:'year',u_bulk:'',u_parlor:['rotary'],u_milkings:'3',u_order:'strip-dip',u_forestrip:true,u_prep:['dipper'],u_dry:'paper',u_gloves:true,u_post:['dipper'],u_treated:'last',u_units:40,u_liner:'rubber',u_acr:true,u_mala:'0-6',u_dilute:'ready',u_alerts:true,u_cmt:true,u_scc:true,u_sample:'always',u_farmCulture:false,u_mark:'band',u_markColor:'אדום',u_sccCulture:'sometimes',u_chronic:['quarter','cull'],u_contag:'unknown',u_dryMethod:'blanket',u_sealant:false,u_gradual:'week',u_dryDay:'0',u_weekDay:'0'};
+const POST_D={pb_kper:'',pb_ksrc:'',p_monProto:'all',pb_hasData:'no',pb_main:'unknown',pb_mf:'',pb_rp:'',pb_met:'',pb_ket:'',pb_da:'',pb_out:'',p_groups:'one',p_prepDays:21,p_space:'unknown',p_bunk:'unknown',p_dryCool:true,p_ration:'uniform',p_bcs:false,p_pen:'single',p_move:'active',p_night:'yes',p_assist:'both',p_visit:'weekly',p_vetDays:['1'],p_window:'14',p_sensors:true,p_risk:true,p_ca:'risk',p_nsaid:false,p_records:'system',v_bhb:'risk',v_bhbCut:'1.2',v_rp:'24',v_ca:false,v_orders:'',v_riskList:['hard','twins','rp','mf','parity','fat','alert'],v_metCheck:false};
 const VET_D={vp_phone:'',vp_contact:'whatsapp',vp_frAb:'',vp_ddProd:'',vp_hornAge:'',vp_hornPain:'both',vp_vac:['inforce','botu_c','blackleg','bvd_c','inforce6','magnet','salro_h','bvd_cow','botu_cow','salro_dry','blackleg_dry','bef','botu_h'],vp_crypto:'none',vp_calfNsaid:'',vp_abxDiar:'',vp_abxResp:'',vp_abxBlood:'',nsaidWd:'',nsaidMeat:'',vp_immMeat:'',vp_cocci:'feed',vp_imm:'',vp_immWd:'',vp_sys:'',vp_dct:'',vp_lab:'mala'};
 const DEFAULTS=Object.assign({focus:'',farmId:'',topics:[],_t:null},FARM_D,HOOF_D,CALF_D,UDDER_D,POST_D,VET_D);
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -1630,6 +1643,7 @@ document.querySelectorAll('select[data-months]').forEach(sel=>MONTHS.forEach((m,
 (function(){const box=document.getElementById('trimDaysBox');DAYS.forEach((d,i)=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" name="trimDays" data-multi value="'+i+'"><span>'+d+'</span>';box.appendChild(l);});})();
 
 const form=document.getElementById('f');
+
 function latHints(){[['farmLat','farm'],['hmLat','hmName'],['calfLat','calfName'],['vetLat','vetName']].forEach(([l,h])=>{const el=document.getElementById(l);if(el)el.placeholder=S[h]?heLat(S[h]):'';});}
 function fill(){
   setTimeout(()=>{try{latHints();}catch(e){}},0);
@@ -3375,13 +3389,53 @@ loadFile.addEventListener('change',()=>{
 let DBX=null,UID=null,farmRows=[],PREV=null,TODAYV=null,VIEWONLY=null,HOME=null;
 const TN={hoof:'טלף',calf:'יונקיה',udder:'בריאות העטין',post:'מחלות אחרי המלטה'};
 const TOPIC_D={hoof:HOOF_D,calf:CALF_D,udder:UDDER_D,post:POST_D};
-const BASEK={
-  hoof:[['צליעה','h_lamePct','%'],['DD פעיל','h_dd','%'],['כיב סוליה','h_su','%'],['קו לבן','h_wld','%'],['צליעה חוזרת','h_recur','%']],
-  calf:[['תמותה','cb_mort','%'],['שלשולים','cb_diar','%'],['נשימתי','cb_resp','%'],['העברה פסיבית חלשה','cb_fpt','%'],['תוספת משקל','cb_adg',' ק״ג']],
-  udder:[['תאים במכל','u_bulk',' אלף'],['פרות מעל 200,000','ub_high','%'],['הדבקות חדשות','ub_new','%'],['כרוניות','ub_chronic','%'],['אחרי המלטה מעל הסף','ub_fresh','%'],['דלקות קליניות','ub_clin','']],
-  post:[['קדחת חלב','pb_mf','%'],['אצירת שליה','pb_rp','%'],['מטריטיס','pb_met','%'],['קטוזיס קלינית','pb_ket','%'],['היסט קיבה','pb_da','%'],['הוצאה עד יום 60','pb_out','%']]};
+// ---- KPI dictionary: one place that defines every measure tracked across visits ----
+// k: field name (stable; trends and exports key on it) · l: short label · u: unit · d: definition · dir: -1 lower is better, +1 higher is better
+const KPI_V=1;
+const KPI={
+  hoof:[
+    {k:'h_lamePct',l:'צליעה',u:'%',dir:-1,d:'אחוז הפרות שצולעות בציון הצליעה האחרון (לפי סולם הציון של המשק).'},
+    {k:'h_dd',l:'DD פעיל',u:'%',dir:-1,d:'אחוז הפרות עם DD פעיל מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_su',l:'כיב סוליה',u:'%',dir:-1,d:'אחוז הפרות עם כיב סוליה מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_wld',l:'קו לבן',u:'%',dir:-1,d:'אחוז הפרות עם מחלת קו לבן מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_recur',l:'צליעה חוזרת',u:'%',dir:-1,d:'פרות שצלעו שוב באותה רגל תוך 90 יום, מתוך הפרות שטופלו.'},
+    {k:'h_toe',l:'נמק קצה אצבע',u:'%',dir:-1,d:'אחוז הפרות עם נמק קצה אצבע מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_fr',l:'פנריציום',u:'%',dir:-1,d:'אחוז הפרות עם פנריציום מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_hhe',l:'שחיקת עקב',u:'%',dir:-1,d:'אחוז הפרות עם שחיקת עקב מתוך הפרות שטולפו בתקופה.'},
+    {k:'h_cullFeet',l:'הוצאות בגלל רגליים',u:'%',dir:-1,d:'הוצאות שהסיבה שלהן רגליים, מתוך כל ההוצאות בתקופה.'}],
+  calf:[
+    {k:'cb_mort',l:'תמותה',u:'%',dir:-1,d:'עגלות שמתו מלידה ועד גמילה, מתוך העגלות שנולדו חיות בתקופה.'},
+    {k:'cb_diar',l:'שלשולים',u:'%',dir:-1,d:'אחוז העגלות שטופלו בשלשול לפחות פעם אחת עד גמילה.'},
+    {k:'cb_resp',l:'נשימתי',u:'%',dir:-1,d:'אחוז העגלות שטופלו במחלה נשימתית לפחות פעם אחת עד גמילה.'},
+    {k:'cb_fpt',l:'העברה פסיבית חלשה',u:'%',dir:-1,d:'אחוז העגלות מתחת לסף, מתוך העגלות שנבדקו (חלבון בדם או ברי״קס).'},
+    {k:'cb_adg',l:'תוספת משקל',u:' ק״ג',dir:1,d:'תוספת משקל יומית ממוצעת מלידה עד גמילה, בק״ג.'}],
+  udder:[
+    {k:'u_bulk',l:'תאים במכל',u:' אלף',dir:-1,d:'ממוצע ספירת התאים במכל בתקופה, באלפים.'},
+    {k:'ub_high',l:'פרות מעל 200,000',u:'%',dir:-1,d:'אחוז הפרות מעל 200,000 תאים בבדיקת החלב האחרונה.'},
+    {k:'ub_new',l:'הדבקות חדשות',u:'%',dir:-1,d:'פרות שעברו מתחת ל-200,000 למעליו בין שתי בדיקות, בחודש.'},
+    {k:'ub_chronic',l:'כרוניות',u:'%',dir:-1,d:'פרות מעל 200,000 בשתי בדיקות רצופות ויותר.'},
+    {k:'ub_fresh',l:'אחרי המלטה מעל הסף',u:'%',dir:-1,d:'פרות מעל 200,000 בבדיקה הראשונה אחרי ההמלטה.'},
+    {k:'ub_clin',l:'דלקות קליניות',u:'',dir:-1,d:'מקרים קליניים ל-100 פרות בחודש.'}],
+  post:[
+    {k:'pb_mf',l:'קדחת חלב',u:'%',dir:-1,d:'מקרים קליניים מתוך ההמלטות בתקופה.'},
+    {k:'pb_rp',l:'אצירת שליה',u:'%',dir:-1,d:'מתוך ההמלטות בתקופה.'},
+    {k:'pb_met',l:'מטריטיס',u:'%',dir:-1,d:'מתוך ההמלטות בתקופה.'},
+    {k:'pb_ket',l:'קטוזיס קלינית',u:'%',dir:-1,d:'מקרים קליניים מתוך ההמלטות בתקופה.'},
+    {k:'pb_da',l:'היסט קיבה',u:'%',dir:-1,d:'מתוך ההמלטות בתקופה.'},
+    {k:'pb_out',l:'הוצאה עד יום 60',u:'%',dir:-1,d:'פרות שהוצאו או מתו עד יום 60 אחרי ההמלטה, מתוך ההמלטות בתקופה.'}]};
+const BASEK={};Object.keys(KPI).forEach(t=>BASEK[t]=KPI[t].map(x=>[x.l,x.k,x.u]));
+const KPER={'1m':'החודש האחרון','3m':'3 החודשים האחרונים','12m':'12 החודשים האחרונים',other:'תקופה אחרת'};
+const KSRC={system:'מערכת ניהול העדר',paper:'רישום ידני',estimate:'הערכה'};
+Object.keys(KPI).forEach(t=>{const sec=document.querySelector(`.panel[data-topic="${t}"][data-title="מדדים"]`);if(!sec)return;
+  const d=document.createElement('details');d.className='kdefs';const sm=document.createElement('summary');sm.textContent='הגדרות המדדים';d.appendChild(sm);
+  const dl=document.createElement('dl');KPI[t].forEach(x=>{const dt=document.createElement('dt');dt.textContent=x.l;const dd=document.createElement('dd');dd.textContent=x.d;dl.appendChild(dt);dl.appendChild(dd);});
+  d.appendChild(dl);sec.appendChild(d);});
 const BPRE={hoof:'h',calf:'cb',udder:'ub',post:'pb'};
 function baseOf(t,src){const o={};(BASEK[t]||[]).forEach(([l,k,u])=>{if(k!=='u_bulk'&&src[BPRE[t]+'_hasData']!=='yes')return;const x=src[k];if(x===''||x==null||isNaN(Number(x)))return;o[l]=Number(x);});return o;}
+function measOf(t,src){const o={};(KPI[t]||[]).forEach(x=>{if(x.k!=='u_bulk'&&src[BPRE[t]+'_hasData']!=='yes')return;const v=src[x.k];if(v===''||v==null||isNaN(Number(v)))return;o[x.k]=Number(v);});return o;}
+function measMeta(t,src){const p=BPRE[t];return {v:KPI_V,per:src[p+'_kper']||'',src:src[p+'_ksrc']||''};}
+function vMeas(t,v){if(v.m)return v.m;const o={};(KPI[t]||[]).forEach(x=>{if(v.base&&x.l in v.base)o[x.k]=v.base[x.l];});return o;}
+function fmtK(x,v){return v==null?'–':fmt(v,1)+x.u;}
 function fmtBase(t,l,v){const r=(BASEK[t]||[]).find(x=>x[0]===l);return fmt(v,1)+(r?r[2]:'');}
 function dmy(iso){try{return new Date(iso).toLocaleDateString('he-IL');}catch(e){return '';}}
 function daysFrom(iso){return Math.round((Date.now()-new Date(iso).getTime())/864e5);}
@@ -3421,17 +3475,17 @@ async function saveVisit(gaps){
     const isNew=!S.farmId;S.farmId=ref.id;save();
     const reuse=TODAYV&&TODAYV.topic===t&&TODAYV.farm===ref.id&&!isNew;
     const vref=reuse?visitsCol(ref.id).doc(TODAYV.id):visitsCol(ref.id).doc();
-    const base=baseOf(t,S);
-    await retry(()=>vref.set({kind:'visit',topic:t,date:now,farmName:S.farm,owner:UID,answers:topicAnswers(t,S),base,gaps}));
+    const base=baseOf(t,S),m=measOf(t,S),mm=measMeta(t,S);
+    await retry(()=>vref.set({kind:'visit',topic:t,date:now,farmName:S.farm,owner:UID,answers:topicAnswers(t,S),base,m,mm,gaps}));
     let prevLast={};if(!isNew){try{const f=await ref.get();if(f.exists)prevLast=(f.data()||{}).last||{};}catch(e){}}
-    const last=Object.assign({},prevLast,{[t]:{date:now,visitId:vref.id,gaps:gaps.length,base}});
+    const last=Object.assign({},prevLast,{[t]:{date:now,visitId:vref.id,gaps:gaps.length,base,m}});
     const body={kind:'farm',schema:2,owner:UID,name:S.farm,cows:num(S.cows,0),software:S.software||'',topics:S.topics||[],updatedAt:now,last,data:farmObj()};
     if(isNew)body.createdAt=now;
     await retry(()=>isNew?ref.set(body):ref.update(body));
     TODAYV={id:vref.id,topic:t,farm:ref.id};
     if(!HOME||HOME.id!==ref.id)HOME=Object.assign({id:ref.id},body,{visits:[]});
     document.getElementById('homeBtn').hidden=false;
-    if(HOME&&HOME.id===ref.id){HOME.last=last;HOME.visits=[{id:vref.id,kind:'visit',topic:t,date:now,answers:topicAnswers(t,S),base,gaps}].concat((HOME.visits||[]).filter(v=>v.id!==vref.id));}
+    if(HOME&&HOME.id===ref.id){HOME.last=last;HOME.visits=[{id:vref.id,kind:'visit',topic:t,date:now,answers:topicAnswers(t,S),base,m,mm,gaps}].concat((HOME.visits||[]).filter(v=>v.id!==vref.id));}
     toast((reuse?'עודכן ':'נשמר ')+'במשקים שלי: '+S.farm+' · '+TN[t]+' · '+dmy(now)+'.');
   }catch(e){toast(dbErr(e),true);}
   finally{saveBusy=false;}
@@ -3579,12 +3633,38 @@ function goHome(){
         const o=document.createElement('button');o.type='button';o.className='reset';o.textContent='הדפים מהביקור';o.addEventListener('click',()=>viewVisit(v));
         it.appendChild(s);it.appendChild(o);hist.appendChild(it);});
       h.addEventListener('click',()=>{hist.hidden=!hist.hidden;h.textContent=hist.hidden?'היסטוריה':'סגירת ההיסטוריה';});
-      row.appendChild(acts);row.appendChild(hist);}
+      const mt=measTable(t,vs);
+      if(mt){const mb=document.createElement('button');mb.type='button';mb.className='btn ghost';mb.textContent='מגמות';acts.insertBefore(mb,h);
+        mb.setAttribute('aria-expanded','false');mb.addEventListener('click',()=>{mt.hidden=!mt.hidden;mb.setAttribute('aria-expanded',String(!mt.hidden));mb.classList.toggle('on',!mt.hidden);});}
+      row.appendChild(acts);if(mt)row.appendChild(mt);row.appendChild(hist);}
     else row.appendChild(acts);
-    row.addEventListener('click',e=>{if(e.target.closest('.tacts'))return;goTopic(t);});
+    row.addEventListener('click',e=>{if(e.target.closest('.tacts,.hist,.mtrend'))return;goTopic(t);});
     row.addEventListener('keydown',e=>{if(e.target!==row)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();goTopic(t);}});
     box.appendChild(row);
   });
+}
+// farm against itself: every measure across visits, oldest to newest, and the change since the first one
+function measTable(t,vs){
+  const vis=vs.slice().reverse().map(v=>({v,m:vMeas(t,v)})).filter(x=>Object.keys(x.m).length);
+  if(!vis.length)return null;
+  const cols=vis.slice(-6),ks=(KPI[t]||[]).filter(x=>vis.some(y=>x.k in y.m));
+  const box=document.createElement('div');box.className='mtrend';box.hidden=true;
+  const wrap=document.createElement('div');wrap.className='mscroll';
+  const tb=document.createElement('table');
+  const hr=document.createElement('tr');const th0=document.createElement('th');th0.textContent='מדד';hr.appendChild(th0);
+  cols.forEach(c=>{const th=document.createElement('th');th.textContent=dmy(c.v.date);const mm=c.v.mm||{};
+    if(mm.per||mm.src){const sm=document.createElement('small');sm.textContent=[KPER[mm.per]||'',KSRC[mm.src]||''].filter(Boolean).join(' · ');th.appendChild(sm);}hr.appendChild(th);});
+  const thc=document.createElement('th');thc.textContent=vis.length>1?'מהביקור הראשון':'';hr.appendChild(thc);tb.appendChild(hr);
+  ks.forEach(x=>{const tr=document.createElement('tr');const td0=document.createElement('td');td0.textContent=x.l;tr.appendChild(td0);
+    cols.forEach(c=>{const td=document.createElement('td');td.className='num';td.textContent=fmtK(x,c.m[x.k]);tr.appendChild(td);});
+    const pts=vis.filter(y=>x.k in y.m),td=document.createElement('td');td.className='num chg';
+    if(pts.length>1){const a=pts[0].m[x.k],b=pts[pts.length-1].m[x.k],d=b-a;
+      td.textContent=d===0?'ללא שינוי':(d>0?'+':'−')+fmt(Math.abs(d),1)+x.u;
+      if(d!==0)td.classList.add(d*x.dir>0?'good':'bad');}
+    tr.appendChild(td);tb.appendChild(tr);});
+  wrap.appendChild(tb);box.appendChild(wrap);
+  if(vis.some(y=>!(y.v.mm&&y.v.mm.per)))box.appendChild(Object.assign(document.createElement('p'),{className:'mnote',textContent:'ביקור בלי תקופה מסומנת: ההשוואה אליו פחות מדויקת.'}));
+  return box;
 }
 function trendOf(t,vs){const out=[];(BASEK[t]||[]).forEach(([l])=>{const pts=vs.filter(v=>v.base&&l in v.base).map(v=>v.base[l]);if(!pts.length)return;const a=pts[pts.length-1],b=pts[0];out.push(pts.length>1?l+' '+fmtBase(t,l,a)+' ← '+fmtBase(t,l,b):l+' '+fmtBase(t,l,b));});return out.slice(0,4);}
 function viewVisit(v){
@@ -3633,6 +3713,24 @@ async function importAll(o){
   }catch(e){toast(dbErr(e)+' (יובאו '+n+')',true);}
 }
 document.getElementById('archExport').addEventListener('click',exportAll);
+async function exportCsv(){
+  if(!DBX){toast('אין מאגר בתצוגה הזאת.',true);return;}
+  try{
+    const snap=await retry(()=>farmsCol().where('kind','==','farm').get());
+    const cols=[];Object.keys(KPI).forEach(t=>KPI[t].forEach(x=>cols.push([t,x])));
+    const q=v=>{const s=String(v==null?'':v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+    const rows=[['משק','מזהה משק','נושא','תאריך','תקופה','מקור','גרסת מדדים'].concat(cols.map(([t,x])=>TN[t]+': '+x.l+(x.u.trim()?' ('+x.u.trim()+')':'')))];
+    let n=0;
+    for(const d of snap.docs){const f=d.data()||{};const vs=await retry(()=>visitsCol(d.id).get());
+      vs.docs.map(v=>v.data()||{}).sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(v=>{const t=v.topic;if(!KPI[t])return;const m=vMeas(t,v);const mm=v.mm||{};
+        rows.push([f.name||'',d.id,TN[t],String(v.date||'').slice(0,10),KPER[mm.per]||'',KSRC[mm.src]||'',mm.v||''].concat(cols.map(([tt,x])=>tt===t&&x.k in m?m[x.k]:'')));n++;});}
+    const data='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+    const fn='משקפת - מדדים '+new Date().toLocaleDateString('he-IL').replace(/[\/.]/g,'-')+'.csv';
+    if(DL)await DL.save({filename:fn,data});else throw {code:'unavailable'};
+    toast('הטבלה נשמרה: '+n+' ביקורים.');
+  }catch(e){if(e&&e.code==='declined')return;toast(e&&e.code&&e.code!=='unavailable'?dbErr(e):'לא ניתן לשמור קובץ כאן.',true);}
+}
+document.getElementById('archCsv').addEventListener('click',exportCsv);
 
 fill();goFarm();
 })();

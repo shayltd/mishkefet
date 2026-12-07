@@ -47,7 +47,7 @@ var db={collection:colRef,doc:docRef};
 var user={id:function(){return Promise.resolve('local');}};
 var downloads={save:function(o){
   var data=o.data,name=o.filename||'mishkefet.json';
-  var type=/\.json$/i.test(name)?'application/json':(data&&data.type)||'application/octet-stream';
+  var type=/\.json$/i.test(name)?'application/json':/\.csv$/i.test(name)?'text/csv':(data&&data.type)||'application/octet-stream';
   var file=new File([data],name,{type:type});
   if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files:[file]}))return navigator.share({files:[file],title:name}).catch(function(e){if(e&&e.name==='AbortError')throw {code:'declined'};throw e;});}catch(e){}}
   var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();
